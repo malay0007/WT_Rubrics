@@ -1,0 +1,34 @@
+:root{ --brand:#0a0a0a; --ink:#111827; --card:#0f0f12 }
+*{box-sizing:border-box} .container{max-width:1200px}
+.btn-primary{ background:#fff; color:#000; padding:.7rem 1rem; border-radius:.9rem; font-weight:800 }
+.btn-outline{ background:transparent; color:#fff; border:1px solid #2a2a2a; padding:.55rem .9rem; border-radius:.8rem }
+.input{ background:#fff; border:1px solid #cbd5e1; border-radius:.75rem; padding:.6rem .8rem; width:100% }
+.input-dark{ background:#0b0b0d; border:1px solid #222; color:#fff }
+.select-dark{ background:#0b0b0d; border:1px solid #222; color:#fff; border-radius:.75rem; padding:.5rem .75rem }
+.card-dark{ background:#0f0f12; border:1px solid #232329; border-radius:1rem; padding:1rem }
+.card{ background:#fff; border:1px solid #e2e8f0; border-radius:1rem; padding:1rem }
+.footer-link{ color:#9ca3af } .footer-link:hover{ color:#fff }
+.slider{ position:relative; height:440px; border-radius:1.25rem; overflow:hidden; border:1px solid #1f1f23 }
+.slide{ position:absolute; inset:0; background-size:cover; background-position:center; opacity:0; transform:scale(1.02); transition:opacity .8s, transform .8s }
+.slide.active{ opacity:1; transform:scale(1) }
+.slide-content{ position:absolute; left:2rem; bottom:2rem; background:rgba(0,0,0,.45); backdrop-filter:blur(8px); border:1px solid rgba(255,255,255,.12); border-radius:1rem; padding:1rem 1.25rem }
+.product-grid{ display:grid; grid-template-columns:repeat(1,minmax(0,1fr)); gap:1rem }
+@media(min-width:640px){ .product-grid{ grid-template-columns:repeat(2,minmax(0,1fr)) } }
+@media(min-width:1024px){ .product-grid{ grid-template-columns:repeat(4,minmax(0,1fr)) } }
+.card-pro{ background:#0f0f12; border:1px solid #232329; border-radius:1rem; overflow:hidden }
+.card-pro img{ width:100%; aspect-ratio:4/3; object-fit:cover }
+.card-pro .info{ padding:.8rem }
+.price{ font-weight:800 } .rating{ color:#f59e0b }
+.badge-outline{ border:1px solid #2a2a2a; color:#c9c9cf; padding:.15rem .45rem; border-radius:.5rem; font-size:.7rem }
+.counter{ position:absolute; top:-8px; right:-8px; font-size:.65rem; background:#fff; color:#000; border-radius:.6rem; padding:.1rem .35rem }
+.modal{ border:none; padding:0 }
+.modal-card-dark{ width:min(900px,95vw); background:#0e0e10; border:1px solid #1f1f23; border-radius:1rem; padding:1rem; color:#fff }
+.close-modal{ position:absolute; right:1rem; top:1rem; background:#111; border:1px solid #2a2a2a; border-radius:.6rem; padding:.25rem .5rem }
+.gallery{ display:flex; gap:.5rem; overflow:auto } .gallery img{ width:84px; height:84px; object-fit:cover; border:1px solid #232329; border-radius:.6rem; cursor:pointer }
+.pill{ border:1px solid #2a2a2a; padding:.2rem .6rem; border-radius:999px; font-size:.8rem; color:#d4d4d8 } .pill.active{ background:#fff; color:#000; border-color:#fff }
+.urgency{ background:#1b1b1f; border:1px solid #2a2a2a; padding:.6rem .8rem; border-radius:.6rem; font-weight:600; }
+.chat-fab{ position:fixed; right:18px; bottom:18px; z-index:60; }
+.chat-box{ position:fixed; right:18px; bottom:82px; width:320px; background:#0e0e10; color:#fff; border:1px solid #232329; border-radius:1rem; display:none }
+.chat-header{ padding:.7rem 1rem; border-bottom:1px solid #232329; font-weight:700 }
+.chat-body{ max-height:260px; overflow:auto; padding: .75rem } .chat-input{ display:flex; gap:.5rem; padding:.6rem; border-top:1px solid #232329 }
+.chat-msg{ margin:.4rem 0; font-size:.9rem } .chat-me{ text-align:right } .chat-ai{ color:#c9c9cf }

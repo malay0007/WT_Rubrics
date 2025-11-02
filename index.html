@@ -1,0 +1,98 @@
+<!DOCTYPE html><html lang="en"><head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>STRIDE — Footwear for India</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Poppins:wght@600;800&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body class="bg-neutral-950 text-neutral-100 font-[Inter]">
+  <header class="sticky top-0 z-40 bg-neutral-950/80 backdrop-blur border-b border-neutral-800">
+    <div class="container mx-auto px-4 py-3 flex items-center gap-3">
+      <a href="index.html" class="flex items-center gap-2"><span class="text-2xl font-extrabold">STRIDE</span></a>
+      <nav class="hidden md:flex items-center gap-4 text-sm ml-6 text-neutral-300">
+        <a href="catalog.html?tab=men" class="hover:text-white">Men</a>
+        <a href="catalog.html?tab=women" class="hover:text-white">Women</a>
+        <a href="catalog.html?tab=kids" class="hover:text-white">Kids</a>
+        <a href="blog.html" class="hover:text-white">Blog</a>
+      </nav>
+      <div class="flex-1"></div>
+      <form class="hidden md:flex items-center gap-2" onsubmit="event.preventDefault(); location.href='catalog.html?search=' + encodeURIComponent(this.q.value)">
+        <input name="q" class="input input-dark w-80" placeholder="Search sneakers, heels, sandals..." />
+        <button class="btn-outline">Search</button>
+      </form>
+      <a href="wishlist.html" class="relative ml-3" title="Wishlist"><span id="nav-wishlist" class="badge-outline">0</span></a>
+      <a href="cart.html" class="relative ml-3" title="Cart">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="w-6 h-6"><path fill="currentColor" d="M7 18a2 2 0 1 0 0 4a2 2 0 0 0 0-4m10 0a 2 2 0 1 0 0 4a2 2 0 0 0 0-4M7.17 14h9.91a3 3 0 0 0 2.92-2.36l1.16-5.23A2 2 0 0 0 19.2 4H6.31l-.3-1.36A2 2 0 0 0 4.07 1H2v2h1.38l2.3 10.36A4 4 0 0 0 7.17 14"/></svg>
+        <span id="nav-cart-count" class="counter">0</span>
+      </a>
+    </div>
+  </header>
+
+  <section class="container mx-auto px-4 pt-6">
+    <div class="slider" id="hero-slider">
+      <div class="slide" style="background-image:url('https://images.unsplash.com/photo-1608231387042-66d1773070a5?q=80&w=1800&auto=format&fit=crop')">
+        <div class="slide-content"><h2 class="text-2xl font-extrabold">Run the Night</h2><p class="text-neutral-300">Men's performance sneakers engineered for speed.</p><a href="catalog.html?tab=sports" class="btn-primary inline-block mt-2">Shop Running</a></div>
+      </div>
+      <div class="slide" style="background-image:url('https://images.unsplash.com/photo-1542291026-7eec264c27ff?q=80&w=1800&auto=format&fit=crop')">
+        <div class="slide-content"><h2 class="text-2xl font-extrabold">Street Classics</h2><p class="text-neutral-300">Iconic silhouettes. Everyday comfort.</p><a href="catalog.html?tab=men" class="btn-primary inline-block mt-2">Shop Men</a></div>
+      </div>
+      <div class="slide" style="background-image:url('https://images.unsplash.com/photo-1519741497674-611481863552?q=80&w=1800&auto=format&fit=crop')">
+        <div class="slide-content"><h2 class="text-2xl font-extrabold">Boardroom Ready</h2><p class="text-neutral-300">Hand-finished leather formals.</p><a href="catalog.html?tab=formal" class="btn-primary inline-block mt-2">Shop Formal</a></div>
+      </div>
+      <button class="slide-nav prev" aria-label="Previous" onclick="window.App.slidePrev()">‹</button>
+      <button class="slide-nav next" aria-label="Next" onclick="window.App.slideNext()">›</button>
+    </div>
+  </section>
+
+  <section class="container mx-auto px-4 py-10">
+    <div class="grid md:grid-cols-3 gap-4">
+      <div class="card-dark"><p class="font-bold">🚚 Free Shipping</p><p class="text-neutral-400 text-sm">On orders over ₹1,999</p></div>
+      <div class="card-dark"><p class="font-bold">↩️ Easy Returns</p><p class="text-neutral-400 text-sm">7‑day hassle-free</p></div>
+      <div class="card-dark"><p class="font-bold">🔒 Secure Checkout</p><p class="text-neutral-400 text-sm">Encrypted payments</p></div>
+    </div>
+  </section>
+
+  <section class="container mx-auto px-4 pb-4">
+    <div class="flex items-center justify-between">
+      <h3 class="text-xl font-extrabold">Trending • Best Sellers</h3>
+      <a href="catalog.html" class="text-sm text-neutral-300 hover:text-white">View all →</a>
+    </div>
+    <div id="featured-grid" class="product-grid mt-4"></div>
+  </section>
+
+  <footer class="mt-10 border-t border-neutral-800">
+    <div class="container mx-auto px-4 py-10 grid sm:grid-cols-2 lg:grid-cols-4 gap-6 text-sm text-neutral-300">
+      <div><p class="font-extrabold text-white text-lg">STRIDE</p><p class="mt-2 text-neutral-400">Premium footwear for India. GST billing.</p></div>
+      <div><p class="font-semibold mb-2 text-white">Shop</p><ul class="space-y-1">
+        <li><a href="catalog.html?tab=men" class="footer-link">Men</a></li>
+        <li><a href="catalog.html?tab=women" class="footer-link">Women</a></li>
+        <li><a href="catalog.html?tab=kids" class="footer-link">Kids</a></li></ul></div>
+      <div><p class="font-semibold mb-2 text-white">Company</p><ul class="space-y-1">
+        <li><a class="footer-link" href="blog.html">Blog</a></li>
+        <li><a class="footer-link" href="#">Careers</a></li>
+        <li><a class="footer-link" href="#">Contact</a></li></ul></div>
+      <div><p class="font-semibold mb-2 text-white">Admin</p><ul class="space-y-1">
+        <li><a href="admin.html" class="footer-link">Dashboard</a></li></ul></div>
+    </div>
+  </footer>
+
+  <button class="chat-fab btn-primary" id="chat-toggle">Chat</button>
+  <div class="chat-box" id="chat-box">
+    <div class="chat-header">Stride Support</div>
+    <div class="chat-body" id="chat-body"><div class="chat-msg chat-ai">Hi! Ask about size, delivery, or offers.</div></div>
+    <div class="chat-input"><input id="chat-text" class="input input-dark" placeholder="Type your question..."/><button class="btn-outline" id="chat-send">Send</button></div>
+  </div>
+
+  <script src="app.js"></script>
+  <script>
+  document.addEventListener('DOMContentLoaded', () => {
+    window.App.initSlider('#hero-slider'); window.App.renderFeatured('#featured-grid');
+    window.App.updateNavCount(); window.App.updateWishlistCount();
+    const box = document.getElementById('chat-box');
+    document.getElementById('chat-toggle').onclick = ()=> box.style.display = box.style.display==='block' ? 'none' : 'block';
+    document.getElementById('chat-send').onclick = ()=> window.App.chatSend();
+  });
+  </script>
+</body></html>
